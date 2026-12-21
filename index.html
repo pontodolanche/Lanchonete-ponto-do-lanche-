@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Ponto do Lanche | Jaguarari-BA</title>
+<style>
+:root{--gold:#d6aa45;--gold2:#f4d27b;--black:#101010;--panel:#1a1a1a;--muted:#bdb7aa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:#fff;font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#101010ed;border-bottom:1px solid #3b301b;backdrop-filter:blur(10px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.5px;font-size:20px}.brand span{color:var(--gold)}
+nav{display:flex;gap:22px;font-size:14px;color:#eee}nav a:hover{color:var(--gold)}
+.hero{padding:76px 0 65px;background:radial-gradient(ellipse at 80% 30%,#493516 0,transparent 42%),linear-gradient(120deg,#111,#19140b)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px}.eyebrow{color:var(--gold2);font-weight:800;text-transform:uppercase;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(40px,7vw,72px);line-height:.98;margin:15px 0}.hero p{color:#ded8cc;font-size:18px;line-height:1.6;max-width:560px}
+.btn{display:inline-block;background:var(--gold);color:#17120a;padding:14px 22px;border-radius:9px;font-weight:900;margin:10px 8px 0 0;border:0;cursor:pointer}.btn.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.hero-art{min-height:280px;border:1px solid #6d5428;border-radius:24px;background:linear-gradient(145deg,#292016,#0d0d0d);display:grid;place-items:center;text-align:center;padding:25px;box-shadow:0 18px 55px #0008}
+.burger{font-size:105px;filter:drop-shadow(0 12px 12px #000)}.hero-art strong{display:block;color:var(--gold2);font-size:22px;margin-top:8px}
+section{padding:58px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:34px;margin:0 0 9px}.section-head p{color:var(--muted);margin:0}
+.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:0 0 25px}.cat{background:#24211b;color:#eee;border:1px solid #4b3b1e;padding:10px 15px;border-radius:30px;cursor:pointer}.cat.active,.cat:hover{background:var(--gold);color:#17120a}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.item{background:var(--panel);border:1px solid #34302a;border-radius:15px;padding:18px;display:flex;flex-direction:column;min-height:190px}.item h3{margin:0 0 8px;font-size:18px}.item p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px;flex:1}.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{color:var(--gold2);font-size:20px;font-weight:900}.add{border:0;background:var(--gold);border-radius:8px;padding:9px 12px;font-weight:900;cursor:pointer}
+.promo{background:linear-gradient(100deg,#2c2110,#17130c);border:1px solid #61491f;border-radius:18px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px}.promo h2{margin:0 0 7px}.promo p{color:#d1c6b1;margin:0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info{background:var(--panel);padding:22px;border-radius:14px;border:1px solid #34302a}.info .symbol{font-size:25px}.info h3{color:var(--gold2);margin:12px 0 7px}.info p{color:var(--muted);line-height:1.5;margin:0}
+.cartbar{position:fixed;bottom:16px;right:16px;z-index:20;background:var(--gold);color:#17120a;border-radius:50px;padding:14px 20px;font-weight:900;box-shadow:0 8px 30px #0009;cursor:pointer;border:0}
+footer{border-top:1px solid #3b301b;padding:28px 0;color:var(--muted);text-align:center;font-size:13px}
+#cartModal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:18px}#cartModal.open{display:flex}.modal{background:#1b1b1b;border:1px solid #6d5428;border-radius:16px;width:min(520px,100%);padding:22px;max-height:85vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0}.close{background:none;color:white;border:0;font-size:26px;cursor:pointer}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #38332b}.qty button{background:#333;color:white;border:0;border-radius:5px;padding:4px 8px;cursor:pointer}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:18px 0;color:var(--gold2)}input,textarea{width:100%;background:#101010;border:1px solid #494235;color:white;padding:12px;border-radius:8px;margin:7px 0 12px;font:inherit}
+@media(max-width:760px){nav{gap:12px;font-size:12px}.hero-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{min-height:200px}.burger{font-size:75px}.menu{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}.promo{display:block}.section-head h2{font-size:29px}}
+@media(max-width:450px){.brand{font-size:17px}nav{gap:9px}.menu{grid-template-columns:1fr}.item{min-height:160px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">PONTO <span>DO LANCHE</span></a><nav><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#contato">Contato</a></nav></div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap hero-grid"><div><div class="eyebrow">O sabor que conquista</div><h1>Bateu a fome?<br><span style="color:var(--gold2)">Pede no Ponto!</span></h1><p>Hambúrgueres, mistos, pastéis e muito mais. Prepare-se para matar a fome com muito sabor em Jaguarari!</p><a class="btn" href="#cardapio">VER CARDÁPIO</a><a class="btn secondary" href="https://wa.me/5571999965384">PEDIR PELO WHATSAPP</a></div><div class="hero-art"><div><div class="burger">🍔</div><strong>FEITO PRA MATAR SUA FOME</strong><span style="color:#c9c0b1;font-size:13px">Ponto do Lanche · Jaguarari-BA</span></div></div></div></section>
+<section id="cardapio"><div class="wrap"><div class="section-head"><h2>Nosso cardápio</h2><p>Escolha seus favoritos e monte seu pedido.</p></div>
+<div class="categories" id="categories"></div><div class="menu" id="menu"></div></div></section>
+<section><div class="wrap"><div class="promo"><div><h2>Seu lanche favorito está aqui!</h2><p>Faça seu pedido pelo WhatsApp e consulte a disponibilidade.</p></div><a class="btn" href="https://wa.me/5571999965384">FAZER PEDIDO</a></div></div></section>
+<section id="contato"><div class="wrap"><div class="section-head"><h2>Encontre o Ponto</h2><p>Estamos prontos para receber seu pedido.</p></div><div class="info-grid">
+<div class="info"><div class="symbol">🕒</div><h3>Horário</h3><p>18h às 22h30<br>Consulte os dias de atendimento pelo WhatsApp.</p></div>
+<div class="info"><div class="symbol">📍</div><h3>Localização</h3><p>Rua do Campo<br>Jaguarari – Bahia</p></div>
+<div class="info"><div class="symbol">📲</div><h3>Pedidos</h3><p>(71) 99996-5384<br>Atendimento pelo WhatsApp.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Ponto do Lanche · Jaguarari-BA<br><span style="color:var(--gold)">Sabor de verdade em cada pedido.</span></div></footer>
+<button class="cartbar" onclick="openCart()">🛒 Meu pedido (<span id="count">0</span>)</button>
+<div id="cartModal"><div class="modal"><div class="modal-head"><h2>Seu pedido</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><label for="customer">Seu nome</label><input id="customer" placeholder="Como podemos te chamar?"><label for="address">Endereço / retirada</label><input id="address" placeholder="Informe seu endereço ou escreva retirada"><label for="notes">Observações</label><textarea id="notes" rows="2" placeholder="Ex.: sem cebola, ponto da carne..."></textarea><button class="btn" style="width:100%" onclick="sendOrder()">ENVIAR PEDIDO NO WHATSAPP</button></div></div>
+<script>
+const products=[
+{name:"Hambúrguer simples",category:"Hambúrgueres",price:10,desc:"Clássico para matar a fome."},
+{name:"Hambúrguer especial",category:"Hambúrgueres",price:10,desc:"Com ovo e muito sabor."},
+{name:"Hambúrguer Premium",category:"Hambúrgueres",price:15,desc:"Com calabresa e ovo."},
+{name:"Mega",category:"Hambúrgueres",price:25,desc:"Uma opção caprichada para quem está com muita fome."},
+{name:"Mistão",category:"Mistos",price:10,desc:"Misto quentinho e saboroso."},
+{name:"Cachorrinho",category:"Mistos",price:7,desc:"Lanche prático e delicioso."},
+{name:"Pastel mini",category:"Pastéis",price:2.5,desc:"Pequeno no tamanho, grande no sabor."},
+{name:"Pastel tradicional",category:"Pastéis",price:4,desc:"Pastel crocante."},
+{name:"Pastel especial",category:"Pastéis",price:7,desc:"Uma opção ainda mais recheada."},
+{name:"Pastel Premium",category:"Pastéis",price:10,desc:"Para quem gosta de capricho."},
+{name:"Pastel Império",category:"Pastéis",price:17,desc:"Um pastel especial da casa."},
+{name:"Pastel Rei",category:"Pastéis",price:20,desc:"Uma opção generosa."},
+{name:"Bolinha de queijo",category:"Salgados",price:2,desc:"Consulte os sabores disponíveis."},
+{name:"Pão de queijo",category:"Salgados",price:3,desc:"Tradicional e gostoso."},
+{name:"Torta",category:"Salgados",price:3,desc:"Consulte os tamanhos disponíveis."}
+];
+let cart={};let active="Todos";
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function renderCats(){let cats=["Todos",...new Set(products.map(p=>p.category))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${active===c?"active":""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function renderMenu(){document.getElementById("menu").innerHTML=products.filter(p=>active==="Todos"||p.category===active).map((p)=>{let i=products.indexOf(p);return `<article class="item"><h3>${p.name}</h3><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${i})">+ Adicionar</button></div></article>`}).join("")}
+function setCat(c){active=c;renderCats();renderMenu()}
+function add(i){cart[i]=(cart[i]||0)+1;updateCart()}
+function change(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];updateCart()}
+function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0),total=Object.entries(cart).reduce((s,[i,q])=>s+products[i].price*q,0);document.getElementById("count").textContent=count;document.getElementById("total").textContent=money(total);document.getElementById("cartItems").innerHTML=Object.entries(cart).length?Object.entries(cart).map(([i,q])=>`<div class="cart-line"><span>${products[i].name}<br><small>${money(products[i].price)} cada</small></span><span class="qty"><button onclick="change(${i},-1)">−</button> ${q} <button onclick="change(${i},1)">+</button></span></div>`).join(""):"<p style='color:#bbb'>Seu carrinho está vazio. Adicione itens do cardápio.</p>"}
+function openCart(){document.getElementById("cartModal").classList.add("open");updateCart()}
+function closeCart(){document.getElementById("cartModal").classList.remove("open")}
+function sendOrder(){if(!Object.keys(cart).length){alert("Adicione pelo menos um item.");return}let name=document.getElementById("customer").value.trim(),address=document.getElementById("address").value.trim(),notes=document.getElementById("notes").value.trim();let lines=Object.entries(cart).map(([i,q])=>`${q}x ${products[i].name} — ${money(products[i].price*q)}`);let total=Object.entries(cart).reduce((s,[i,q])=>s+products[i].price*q,0);let msg=`Olá! Quero fazer um pedido no Ponto do Lanche.%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0ATotal: ${encodeURIComponent(money(total))}%0ANome: ${encodeURIComponent(name||"Não informado")}%0AEndereço/retirada: ${encodeURIComponent(address||"A combinar")}%0AObservações: ${encodeURIComponent(notes||"Nenhuma")}`;window.open("https://wa.me/5571999965384?text="+msg,"_blank")}
+renderCats();renderMenu();updateCart();
+</script>
+</body></html>
